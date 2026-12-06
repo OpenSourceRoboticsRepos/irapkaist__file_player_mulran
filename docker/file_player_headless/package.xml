@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>file_player_headless</name>
+  <version>0.0.1</version>
+  <description>Replication helper: drives the unmodified file_player ROSThread (Ready/Play/SaveRosbag) without the Qt GUI.</description>
+  <maintainer email="none@example.com">replication</maintainer>
+  <license>TODO</license>
+  <buildtool_depend>catkin</buildtool_depend>
+  <depend>roscpp</depend>
+  <depend>rosbag</depend>
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+  <depend>pcl_ros</depend>
+  <depend>pcl_conversions</depend>
+  <depend>eigen_conversions</depend>
+  <depend>tf</depend>
+  <depend>camera_info_manager</depend>
+  <depend>dynamic_reconfigure</depend>
+</package>

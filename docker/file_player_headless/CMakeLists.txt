@@ -1,0 +1,18 @@
+cmake_minimum_required(VERSION 2.8.3)
+project(file_player_headless)
+add_definitions(-std=c++11)
+if (NOT CMAKE_BUILD_TYPE)
+  set (CMAKE_BUILD_TYPE release)
+endif ()
+find_package(catkin REQUIRED COMPONENTS roscpp rosbag cv_bridge image_transport pcl_ros
+  pcl_conversions eigen_conversions tf camera_info_manager dynamic_reconfigure)
+find_package(Qt5Core REQUIRED)
+find_package(Qt5Gui REQUIRED)
+find_package(Qt5Widgets REQUIRED)
+set(CMAKE_AUTOMOC ON)
+catkin_package()
+# Upstream sources of the file_player package (compiled unmodified).
+set(FP_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../file_player)
+include_directories(${catkin_INCLUDE_DIRS} ${FP_DIR}/src ${FP_DIR}/include /usr/include/eigen3)
+add_executable(file_player_headless src/main.cpp ${FP_DIR}/src/ROSThread.cpp ${FP_DIR}/src/ROSThread.h)
+target_link_libraries(file_player_headless ${catkin_LIBRARIES} Qt5::Core Qt5::Gui Qt5::Widgets)
