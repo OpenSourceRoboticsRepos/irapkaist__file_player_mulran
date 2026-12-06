@@ -93,7 +93,8 @@ Synthetic (PLAY_RATE=1): /gps/fix 30/30 at 10 Hz, /imu/data_raw 300/300 at 100 H
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2020/repos/irapkaist__file_player_mulran
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/irapkaist__file_player_mulran.git
+cd irapkaist__file_player_mulran
 docker build --progress=plain -t osrr/irapkaist__file_player_mulran:demo .
 docker run --rm --name osrr_mulran -e ROS_DOMAIN_ID=244 -e ROS_MASTER_PORT=11544 \
     -v /data/ecervera/replication_scratch/irapkaist__file_player_mulran/data:/data osrr/irapkaist__file_player_mulran:demo
