@@ -4,23 +4,23 @@ year: 2020
 repo: irapkaist__file_player_mulran
 url: https://github.com/irapkaist/file_player_mulran
 commit: dfc46fb
-paper: MulRan: Multimodal Range Dataset for Urban Place Recognition
+paper: "MulRan: Multimodal Range Dataset for Urban Place Recognition"
 languages: C++ (Qt5/ROS), MATLAB (one radar-format conversion utility)
 ros: ROS 1 Melodic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.bash, docker/fetch_sample.sh, docker/make_synthetic.py, docker/topic_monitor.py, docker/check_bag.py, docker/gui_test.bash, docker/file_player_headless/ (package.xml, CMakeLists.txt, src/main.cpp)
 base_image: osrf/ros:melodic-desktop-full
-gpu_required: no
+gpu_required: "no"
 data: downloaded official MulRan "ParkingLot" sample (public Google Drive folder, no form; Ouster.zip 0.65 GB + polar.zip 0.2 GB + CSVs); plus synthetic 3 s sequence for GPS/IMU
 demo: replays the ParkingLot sample through the unmodified player code (headless driver at 5x and the real Qt GUI under Xvfb driven by xdotool at 2x), counts/rates all topics and checks the "Save bag" rosbag
 run_command: docker build --progress=plain -t osrr/irapkaist__file_player_mulran:demo . && docker run --rm --name osrr_mulran -e ROS_DOMAIN_ID=244 -e ROS_MASTER_PORT=11544 -v <data_dir>:/data osrr/irapkaist__file_player_mulran:demo
 result: success
-result_detail: ParkingLot sample (119.5 s): /os1_points 1176/1176 scans at 10.00 Hz, 65537 pts each; /radar/polar 477/477 at 3.99 Hz, 3360x400 mono8; Save bag: 477 /Navtech/Polar + 10093 /gt; GUI (Xvfb+xdotool) same counts; synthetic GPS/IMU 30/30, 300/300; RESULT: PASS
+result_detail: "ParkingLot sample (119.5 s): /os1_points 1176/1176 scans at 10.00 Hz, 65537 pts each; /radar/polar 477/477 at 3.99 Hz, 3360x400 mono8; Save bag: 477 /Navtech/Polar + 10093 /gt; GUI (Xvfb+xdotool) same counts; synthetic GPS/IMU 30/30, 300/300; RESULT: PASS"
 fixes: empty gps.csv/xsens_imu.csv created for the pre-2020-11 sample (player fopen()s them unconditionally); Qt5 dev/OpenGL packages added; headless driver links unmodified ROSThread.cpp and waits for publisher-thread queues to drain before exit (lagging Ouster thread at 5x lost ~50% of scans otherwise); Drive downloads via curl drive.usercontent.google.com
 image_size: 2.79 GB
 build_minutes: 1
 work_minutes: 25
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
