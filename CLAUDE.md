@@ -54,3 +54,10 @@ docker build --progress=plain -t osrr/irapkaist__file_player_mulran:demo .
 docker run --rm --name osrr_mulran -e ROS_DOMAIN_ID=244 -e ROS_MASTER_PORT=11544 \
     -v /path/to/mulran_data:/data osrr/irapkaist__file_player_mulran:demo
 ```
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/irapkaist__file_player_mulran:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/irapkaist__file_player_mulran:demo osrr/irapkaist__file_player_mulran:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
